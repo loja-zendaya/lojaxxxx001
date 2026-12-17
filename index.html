@@ -258,7 +258,10 @@ body{padding-bottom:74px}
 .zychip.on{border-color:var(--pk);color:var(--pkd);background:#ffeaf5;box-shadow:0 0 0 4px rgba(230,54,156,.10)}
 .zyprev{margin-top:16px}
 .zyprev .lab{font-family:'Space Mono',monospace;font-size:9.5px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--pkd);margin-bottom:7px}
-#zyfpv{width:100%;box-sizing:border-box;min-height:220px;background:#120a10;border:1px solid #3a2333;border-radius:12px;color:#ffd9ec;font-size:12px;line-height:1.6;padding:12px;font-family:'JetBrains Mono','Space Mono',ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;margin:0}
+#zyfpv{width:100%;box-sizing:border-box;min-height:220px;background:#fff8fc;border:1px dashed var(--pk);border-radius:12px;color:#532647;font-size:12px;line-height:1.6;padding:12px;font-family:'JetBrains Mono','Space Mono',ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;margin:0}
+#zyfpv:empty::before{content:"\1F449  A MENSAGEM QUE VAI NO WHATSAPP\A APARECE AQUI\A\A \270D\2FE0  Escolha os produtos e preencha a entrega acima.";color:#c78fae;font-size:11px;font-weight:700;line-height:1.9}
+.tabs,#frbar{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),rgba(0,0,0,0) 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),rgba(0,0,0,0) 100%)}
+.tabs.end,#frbar.end{-webkit-mask-image:none;mask-image:none}
 .zybtns{display:flex;gap:10px;margin-top:13px}
 .zybtn{flex:1;border:none;border-radius:12px;padding:13px 10px;font-family:'Space Mono',monospace;font-size:11.5px;font-weight:800;letter-spacing:.08em;cursor:pointer;color:#fff}
 .zybtn.cpy{background:linear-gradient(135deg,var(--pk),var(--pkd));box-shadow:0 8px 20px rgba(230,54,156,.30)}
@@ -1826,7 +1829,7 @@ g('zyfsend').addEventListener('click',function(){window.open('https://api.whatsa
 build();
 })();
 </script>
-<!--ZD-V-D49--><script>
+<!--ZD-V-D50--><script>
 (function(){
 var U=[['2026-12-16','QUA 16/12','QUI 17/12'],['2026-12-20','DOM 20/12','SEG 21/12'],['2026-12-21','SEG 21/12','TER 22/12'],['2026-12-22','TER 22/12','QUA 23/12']];
 var BACK='2027-01-05',CUT=16;
@@ -1878,6 +1881,18 @@ if(h)h.addEventListener('click',function(){var s=document.querySelector('.sec');
 var g=document.getElementById('ustory_go');
 if(g)g.addEventListener('click',function(){var s=document.getElementById('ustory');if(s)s.scrollIntoView({behavior:'smooth',block:'center'});});
 paint();setInterval(paint,30000);
+})();
+</script>
+<script>
+(function(){
+  var rows=document.querySelectorAll('.tabs,#frbar');
+  function upd(){for(var i=0;i<rows.length;i++){var r=rows[i];
+    var end=r.scrollLeft+r.clientWidth>=r.scrollWidth-4;
+    r.classList.toggle('end',end);}}
+  for(var i=0;i<rows.length;i++){rows[i].addEventListener('scroll',upd,{passive:true});
+    rows[i].addEventListener('touchmove',function(){setTimeout(upd,120)},{passive:true});}
+  window.addEventListener('resize',upd);
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){setTimeout(upd,300)})}else{setTimeout(upd,300)}
 })();
 </script>
 </body></html>
