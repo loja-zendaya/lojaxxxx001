@@ -372,20 +372,19 @@ body{padding-bottom:74px}
   <button type="button" class="tb ttab" data-t="tabs">▤ TABELAS</button>
  </div>
  <div id="frbar"><span class="frc" data-m="CARTA">🐢 CARTA</span><span class="frc on" data-m="CORREIO">📫 SEDEX</span><span class="frc" data-m="TRANSPORTADORA">🚛 TRANSPORTADORA</span><span id="frreg" title="abrir pedido">🚚 FRETE DO PEDIDO</span></div>
-<div id="uclk"><span class="utag">⏳ ÚLTIMO ENVIO: 23/12</span><span class="ucd" id="utext">…</span><button type="button" id="ustory_go">VER PRAZOS</button></div>
+<div id="uclk"><span class="utag">⏳ ÚLTIMO PAGAMENTO: 22/12</span><span class="ucd" id="utext">…</span><button type="button" id="ustory_go">VER PRAZOS</button></div>
 </div>
 <main id="vshop">
 <div id="hint" class="hint"><span>⤓ TOQUE EM “ADICIONAR À TELA INICIAL” PRA ABRIR A ZENDA YA COMO APP</span><button type="button" id="hintx">✕</button></div>
 <div class="ustory" id="ustory">
-<div class="uh"><em>PRAZO DE DEZEMBRO</em><strong>ÚLTIMO ENVIO DE 2026: 23/12</strong><span>Passou do dia 23, só volta dia <b>05/01</b>.</span></div>
-<p class="ulead">Em dezembro tem <b>4 datas de envio</b>: 17, 21, 22 e 23. Quem pedir no dia 24 fica <b>13 dias</b> parado.</p>
+<div class="uh"><em>PRAZO DE DEZEMBRO</em><strong>ÚLTIMO PAGAMENTO: 22/12</strong><span>A fornecedora só envia <b>no dia seguinte</b> ao pagamento. Pagou dia 23, só volta <b>05/01</b>.</span></div>
+<p class="ulead">Em dezembro são <b>4 prazos de pagamento</b>: 16, 20, 21 e 22. Cada um sai <b>no dia seguinte</b>. Quem pagar dia 23 fica <b>13 dias</b> parado.</p>
 <div class="utl" id="utl">
-<div class="ur" data-u="2026-12-17"><span class="ud">QUI<br>17/12</span><span class="un">Sai <b>hoje</b>.</span><span class="ug">—</span></div>
-<div class="ur" data-u="2026-12-21"><span class="ud">SEG<br>21/12</span><span class="un">Sai dia 21. Chega antes do Natal.</span><span class="ug">—</span></div>
-<div class="ur" data-u="2026-12-22"><span class="ud">TER<br>22/12</span><span class="un">Sai dia 22. Chega no Natal.</span><span class="ug">—</span></div>
-<div class="ur fin" data-u="2026-12-23"><span class="ud">QUA<br>23/12</span><span class="un">Sai dia 23. É o <b>último</b> — depois só dia <b>05/01</b>.</span><span class="ug">ÚLTIMO</span></div>
-</div>
-<div class="ucdline" id="ucdline">…</div>
+<div class="ur" data-u="2026-12-16"><span class="ud">QUA<br>16/12</span><span class="un">Pague aqui → sai <b>qui 17/12</b>.</span><span class="ug">—</span></div>
+<div class="ur" data-u="2026-12-20"><span class="ud">DOM<br>20/12</span><span class="un">Pague aqui → sai <b>seg 21/12</b>. Chega antes do Natal.</span><span class="ug">—</span></div>
+<div class="ur" data-u="2026-12-21"><span class="ud">SEG<br>21/12</span><span class="un">Pague aqui → sai <b>ter 22/12</b>. Chega no Natal.</span><span class="ug">—</span></div>
+<div class="ur fin" data-u="2026-12-22"><span class="ud">TER<br>22/12</span><span class="un">Pague aqui → sai <b>qua 23/12</b>. É o <b>último</b> do ano.</span><span class="ug">ÚLTIMO</span></div>
+</div><div class="ucdline" id="ucdline">…</div>
 <div class="uact"><button type="button" id="usHop">VER OS PRODUTOS</button><span>ou chama no whats</span></div>
 <div class="uret">PRÓXIMO ENVIO EM JANEIRO<b>05/01/2027</b></div>
 </div>
@@ -1827,9 +1826,9 @@ g('zyfsend').addEventListener('click',function(){window.open('https://api.whatsa
 build();
 })();
 </script>
-<!--ZD-V-D46--><script>
+<!--ZD-V-D47--><script>
 (function(){
-var U=[['2026-12-17','QUI 17/12'],['2026-12-21','SEG 21/12'],['2026-12-22','TER 22/12'],['2026-12-23','QUA 23/12']];
+var U=[['2026-12-16','QUA 16/12','QUI 17/12'],['2026-12-20','DOM 20/12','SEG 21/12'],['2026-12-21','SEG 21/12','TER 22/12'],['2026-12-22','TER 22/12','QUA 23/12']];
 var BACK='2027-01-05',CUT=16;
 function mk(s,h){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2],h==null?0:h);}
 function t0(){var d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,0,0,0);}
@@ -1846,8 +1845,8 @@ function diff(ms){if(ms<0)ms=0;var s=Math.floor(ms/1000),dd=Math.floor(s/86400),
  return dd>0?dd+'d '+p2(hh)+'h':(hh>0?hh+'h '+p2(mm)+'m':mm+'m');}
 function line(){
  var st=state();
- if(st.today>=0)return '\n🎄 Sai hoje — fecha às '+CUT+'h. '+((st.nx>=0&&st.nx!==st.today)?'Próximo envio: '+U[st.nx][1]+'.':'É o último envio de 2026.');
- if(st.nx>=0)return '\n🎄 Próximo envio: '+U[st.nx][1]+' (faltam '+diff(st.dead-st.now)+'). Depois do dia 23 só volta 05/01.';
+ if(st.today>=0)return '\n🎄 Pague hoje até as '+CUT+'h — sai amanhã ('+U[st.today][2]+'). '+((st.nx>=0&&st.nx!==st.today)?'Próximo prazo: '+U[st.nx][1]+'.':'É o último prazo de 2026.');
+ if(st.nx>=0)return '\n🎄 Pague até '+U[st.nx][1]+' — sai '+U[st.nx][2]+'. Faltam '+diff(st.dead-st.now)+'. Depois do dia 22 só volta 05/01.';
  if(!st.over)return '\n🎄 Ano fechado. Voltamos dia 05/01/2027 (faltam '+diff(st.back-st.now)+').';
  return '\n🎄 Envios de volta ao normal.';
 }
@@ -1857,23 +1856,23 @@ function paint(){
   r.classList.remove('past','nx');
   var isPast=(d.getTime()<=st.t.getTime())&&!(i===st.today);
   if(isPast){r.classList.add('past');g.textContent='PASSOU';}
-  else if(i===st.nx){r.classList.add('nx');g.textContent=r.classList.contains('fin')?'ÚLTIMO · PRÓXIMO':'PRÓXIMO';}
+  else if(i===st.nx){r.classList.add('nx');g.textContent=r.classList.contains('fin')?'ÚLTIMO':'PAGUE ATÉ';}
   else{g.textContent=r.classList.contains('fin')?'ÚLTIMO':'ABERTO';}}
  var bar=document.getElementById('uclk');if(bar)bar.classList.toggle('today',st.today>=0);
  var txt;
- if(st.today>=0)txt='⏳ Sai hoje — até as '+CUT+'h 📦';
- else if(st.nx>=0)txt='⏳ Próximo envio '+U[st.nx][1]+' · faltam '+diff(st.dead-st.now);
+ if(st.today>=0)txt='⏳ Pague hoje até as '+CUT+'h — sai amanhã 📦';
+ else if(st.nx>=0)txt='⏳ Pague até '+U[st.nx][1]+' · sai '+U[st.nx][2]+' · faltam '+diff(st.dead-st.now);
  else if(!st.over)txt='⏳ Volta em '+diff(st.back-st.now)+' · 05/01';
  else txt='⏳ Envios de volta';
  var e=document.getElementById('utext');if(e)e.textContent=txt;
  var ln;
- if(st.today>=0)ln='Hoje sai pedido — <b>fecha às '+CUT+'h</b>. '+((st.nx>=0&&st.nx!==st.today)?'O próximo é <b>'+U[st.nx][1]+'</b>.':'Depois desse, <b>só em 05/01</b>.');
- else if(st.nx>=0)ln='Próximo envio: <b>'+U[st.nx][1]+'</b> — faltam <b>'+diff(st.dead-st.now)+'</b>. Depois do dia 23 fecha; volta <b>05/01</b>.';
+ if(st.today>=0)ln='Hoje fecha o pagamento — <b>até as '+CUT+'h</b>. Sai <b>amanhã</b>. '+((st.nx>=0&&st.nx!==st.today)?'O próximo prazo é <b>'+U[st.nx][1]+'</b>.':'Depois desse, <b>só em 05/01</b>.');
+ else if(st.nx>=0)ln='Pague até <b>'+U[st.nx][1]+'</b> — sai <b>'+U[st.nx][2]+'</b>. Faltam <b>'+diff(st.dead-st.now)+'</b>. Depois do dia 22, só volta <b>05/01</b>.';
  else if(!st.over)ln='Fechou por este ano. Volta dia <b>05/01/2027</b> — faltam <b>'+diff(st.back-st.now)+'</b>.';
  else ln='Envios normais de volta desde <b>05/01/2027</b>.';
  var el=document.getElementById('ucdline');if(el)el.innerHTML=ln;
 }
-window.ZDU={dates:U.map(function(x){return x[0];}),cut:CUT,state:state,diff:diff,line:line,paint:paint};
+window.ZDU={dates:U.map(function(x){return x[0];}),ship:U.map(function(x){return x[2];}),cut:CUT,state:state,diff:diff,line:line,paint:paint};
 var h=document.getElementById('usHop');
 if(h)h.addEventListener('click',function(){var s=document.querySelector('.sec');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});});
 var g=document.getElementById('ustory_go');
