@@ -1,0 +1,13 @@
+ZENDA YA — PROTÓTIPO PSICODÉLICO
+
+Abra index.html com a pasta assets ao lado.
+Para publicar no GitHub Pages, envie o conteúdo desta pasta para o repositório.
+
+Novos efeitos:
+- Flores: folhinhas de maconha em SVG caindo e girando.
+- Ice: neve animada e paleta fria.
+- LSD: visão psicodélica com anéis, núcleo colorido e texto animado.
+- Outras categorias: bolhas, chocolate, balas, POD e confetes.
+- Fundo ambiente, orbs, cursor luminoso e barra de progresso.
+
+Os efeitos são disparados ao escolher uma categoria ou abrir os detalhes de um produto.

@@ -1,0 +1,39 @@
+/* Camada de motion psicodélico — não intercepta cliques. */
+#fx-layer{position:fixed;inset:0;z-index:95;pointer-events:none;overflow:hidden}
+.fx-particle{position:absolute;top:-12vh;will-change:transform,opacity;animation-duration:var(--dur);animation-delay:var(--delay);animation-timing-function:linear;animation-fill-mode:both}
+.fx-leaf{width:var(--size);height:var(--size);color:#b9ff72;filter:drop-shadow(0 0 10px rgba(185,255,114,.55));animation-name:leafFall}
+.fx-leaf svg{display:block;width:100%;height:100%;overflow:visible}
+.fx-snow{color:#e9fcff;font-size:var(--size);text-shadow:0 0 12px #8deaff,0 0 24px rgba(141,234,255,.45);animation-name:snowFall}
+.fx-emoji{font-size:var(--size);filter:drop-shadow(0 0 10px rgba(255,79,163,.35));animation-name:emojiFall}
+.fx-bubble{top:auto;bottom:-12vh;width:var(--size);height:var(--size);border:1px solid rgba(255,255,255,.65);border-radius:50%;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.8),rgba(255,79,163,.15) 35%,rgba(182,156,255,.08) 70%);box-shadow:0 0 18px rgba(182,156,255,.35);animation-name:bubbleUp}
+.vision-fx{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 50%,rgba(255,79,163,.18),rgba(70,20,110,.12) 35%,transparent 70%);mix-blend-mode:screen;animation:visionFade 5.2s ease both}
+.vision-ring{position:absolute;width:34vmin;height:34vmin;border:2px solid rgba(255,155,208,.65);border-radius:50%;box-shadow:0 0 35px rgba(255,79,163,.25),inset 0 0 35px rgba(182,156,255,.2);animation:visionSpin 5s linear infinite,visionPulse 1.7s ease-in-out infinite alternate}
+.vision-ring:nth-of-type(2){width:48vmin;height:48vmin;border-color:rgba(182,156,255,.65);animation-direction:reverse,alternate;animation-duration:7s,2.1s}
+.vision-ring:nth-of-type(3){width:64vmin;height:64vmin;border-style:dashed;border-color:rgba(217,255,106,.55);animation-duration:9s,2.6s}
+.vision-ring:nth-of-type(4){width:82vmin;height:82vmin;border-color:rgba(125,231,255,.35);animation-duration:11s,3s}
+.vision-core{position:absolute;width:28vmin;height:28vmin;border-radius:42% 58% 63% 37%/45% 35% 65% 55%;background:conic-gradient(from 0deg,#ff4fa3,#b69cff,#7de7ff,#d9ff6a,#ff4fa3);filter:blur(12px);opacity:.65;animation:visionMorph 3s ease-in-out infinite alternate,visionSpin 8s linear infinite}
+.vision-word{position:relative;z-index:2;color:#fff;font-family:"Big Shoulders Display",sans-serif;font-size:clamp(54px,10vw,130px);font-weight:800;line-height:.75;letter-spacing:-.04em;text-align:center;text-transform:uppercase;text-shadow:0 0 30px #ff4fa3,5px 0 0 rgba(125,231,255,.7),-5px 0 0 rgba(182,156,255,.7);animation:visionText 1.2s ease-in-out infinite alternate}
+.ambient-orb{position:fixed;z-index:1;width:32vmax;height:32vmax;border-radius:50%;pointer-events:none;filter:blur(70px);opacity:.12;mix-blend-mode:screen;animation:ambientFloat 14s ease-in-out infinite alternate}
+.orb-a{left:-12vmax;top:12vh;background:#ff4fa3}.orb-b{right:-14vmax;top:35vh;background:#7de7ff;animation-delay:-5s}.orb-c{left:35vw;bottom:-18vmax;background:#b69cff;animation-delay:-9s}
+.scroll-progress{position:fixed;z-index:110;top:0;left:0;width:100%;height:3px;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--acid),var(--pink),var(--violet));box-shadow:0 0 14px var(--pink);pointer-events:none}
+.cursor-glow{position:fixed;z-index:99;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border:1px solid rgba(255,255,255,.7);border-radius:50%;pointer-events:none;box-shadow:0 0 20px rgba(255,79,163,.65);mix-blend-mode:screen;transition:width .2s,height .2s,margin .2s;opacity:.65}
+body::before{animation:ambientShift 16s ease-in-out infinite alternate}
+body[data-category="flor"]{--pink:#a8f56a;--pink2:#e1ffad;--violet:#7de7ff;--acid:#f2ff9b}
+body[data-category="ice"]{--pink:#7de7ff;--pink2:#d5fbff;--violet:#8ea7ff;--acid:#e6ffff}
+body[data-category="lsd"]{--pink:#ff4fd8;--pink2:#ffb3ed;--violet:#8d5cff;--acid:#f6ff6a}
+body[data-category="md"]{--pink:#b69cff;--pink2:#e2d7ff;--violet:#ff4fa3;--acid:#d9ff6a}
+body[data-category="dry"]{--pink:#ff9b62;--pink2:#ffd0a8;--violet:#b69cff;--acid:#f6ff6a}
+body.vision-active::before{animation-duration:3s;filter:hue-rotate(75deg)}
+@keyframes leafFall{0%{transform:translate3d(0,-12vh,0) rotate(0deg) scale(.65);opacity:0}12%{opacity:1}100%{transform:translate3d(var(--drift),115vh,0) rotate(var(--spin)) scale(1.05);opacity:0}}
+@keyframes snowFall{0%{transform:translate3d(0,-12vh,0) rotate(0deg);opacity:0}10%{opacity:1}100%{transform:translate3d(var(--drift),115vh,0) rotate(360deg);opacity:0}}
+@keyframes emojiFall{0%{transform:translate3d(0,-12vh,0) rotate(0deg) scale(.7);opacity:0}12%{opacity:1}100%{transform:translate3d(var(--drift),115vh,0) rotate(var(--spin)) scale(1.1);opacity:0}}
+@keyframes bubbleUp{0%{transform:translate3d(0,0,0) scale(.35);opacity:0}15%{opacity:.85}100%{transform:translate3d(var(--drift),-115vh,0) scale(1.25);opacity:0}}
+@keyframes visionFade{0%,100%{opacity:0}14%,78%{opacity:1}}
+@keyframes visionSpin{to{transform:rotate(360deg) scale(1.08)}}
+@keyframes visionPulse{from{opacity:.35;transform:scale(.92)}to{opacity:.9;transform:scale(1.08)}}
+@keyframes visionMorph{from{border-radius:42% 58% 63% 37%/45% 35% 65% 55%;transform:rotate(0deg) scale(.85)}to{border-radius:63% 37% 35% 65%/58% 62% 38% 42%;transform:rotate(180deg) scale(1.15)}}
+@keyframes visionText{from{transform:rotate(-3deg) scale(.96);filter:hue-rotate(0deg)}to{transform:rotate(3deg) scale(1.04);filter:hue-rotate(45deg)}}
+@keyframes ambientFloat{from{transform:translate3d(0,0,0) scale(.9)}to{transform:translate3d(8vw,-10vh,0) scale(1.15)}}
+@keyframes ambientShift{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(35deg)}}
+@media(pointer:coarse){.cursor-glow{display:none}}
+@media(prefers-reduced-motion:reduce){.ambient-orb,.vision-ring,.vision-core,.vision-word{animation:none!important}.fx-particle{display:none}}
